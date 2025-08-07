@@ -1,0 +1,70 @@
+{
+  "name": "Absensi Emsa v1.0",
+  "pages": [
+    {
+      "name": "Form Absensi",
+      "widgets": [
+        {
+          "type": "TEXT_WIDGET",
+          "text": "Form Absensi Harian",
+          "style": {
+            "fontSize": "24px",
+            "color": "#0057B7",
+            "fontWeight": "bold"
+          }
+        },
+        {
+          "type": "INPUT_WIDGET",
+          "label": "Nama Lengkap",
+          "defaultText": "",
+          "isRequired": true
+        },
+        {
+          "type": "CAMERA_WIDGET",
+          "label": "Foto Absensi",
+          "isRequired": true
+        },
+        {
+          "type": "LOCATION_WIDGET",
+          "label": "Lokasi Otomatis",
+          "isRequired": true
+        },
+        {
+          "type": "BUTTON_WIDGET",
+          "label": "Submit Absensi",
+          "onClick": "submitAbsensi.run()"
+        }
+      ]
+    },
+    {
+      "name": "Dashboard Rekap",
+      "widgets": [
+        {
+          "type": "TABLE_WIDGET",
+          "label": "Rekap Absensi",
+          "data": "{{getAbsensi.data}}"
+        }
+      ]
+    }
+  ],
+  "datasources": [
+    {
+      "name": "submitAbsensi",
+      "type": "API",
+      "url": "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec",
+      "method": "POST",
+      "body": {
+        "nama": "{{Input1.text}}",
+        "foto": "{{Camera1.image}}",
+        "lokasi": "{{Location1.location}}",
+        "timestamp": "{{moment().format('YYYY-MM-DD HH:mm:ss')}}"
+      }
+    },
+    {
+      "name": "getAbsensi",
+      "type": "API",
+      "url": "https://script.google.com/macros/s/YOUR_SCRIPT_ID/exec?action=read",
+      "method": "GET"
+    }
+  ]
+}
